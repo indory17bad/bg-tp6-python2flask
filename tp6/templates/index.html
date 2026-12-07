@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Flask</title>
+    <!-- Le fichier CSS est dans le dossier static (dossier static vu dans le slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="conteneur">
+        <!-- Tableau des personnes -->
+        <table id="tableau">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Boucle Jinja : une ligne <tr> par personne de la liste persons (template Jinja vu dans les slides 128 et 140) -->
+                {% for p in persons %}
+                <tr>
+                    <!-- loop.index calcule dynamiquement le numéro de ligne (double accolades Jinja, slide 128) -->
+                    <td>{{ loop.index }}</td>
+                    <td>{{ p.nom }}</td>
+                    <td>{{ p.prenom }}</td>
+                    <td>{{ p.points }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Résumé du tableau : nombre de lignes et total des points (valeurs passées par render_template, slides 126 et 128) -->
+        <div id="resume">
+            <span id="lignes">{{ lignes }} ligne(s)</span>
+            <span id="total">Total point(s)= {{ points }}</span>
+        </div>
+
+        <!-- Boutons de contrôle : liens vers les routes /dataJson, /formDelete et /formAdd (routes vues dans le slide 105) -->
+        <div id="controles">
+            <a class="btn btnConsole" href="/dataJson">Console Tableau</a>
+            <a class="btn btnSupprimer" href="/formDelete">Supprimer</a>
+            <a class="btn btnAjouter" href="/formAdd">Ajouter</a>
+        </div>
+    </div>
+</body>
+</html>

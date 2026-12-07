@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Console Tableau</title>
+    <!-- Fichier CSS du dossier static (slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="conteneur">
+        <!-- Affichage du JSON reçu depuis app.py grâce aux doubles accolades Jinja (slides 128 et 134) ; JSON créé à partir d'une liste de dictionnaires (slide 33) -->
+        <pre id="json">{{ monJson }}</pre>
+        <!-- Bouton Retour : retour à la route / (route vue dans le slide 105) -->
+        <a class="btn btnRetour" href="/">Retour</a>
+    </div>
+</body>
+</html>
